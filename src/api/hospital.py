@@ -57,7 +57,8 @@ async def create_hospital(
         name=hospital_data.name,
         address=hospital_data.address,
         phone=hospital_data.phone,
-        email=hospital_data.email
+        email=hospital_data.email,
+        avg_completion_days=hospital_data.avg_completion_days
     )
     return hospital
 
@@ -79,7 +80,8 @@ async def update_hospital(
         name=hospital_data.name,
         address=hospital_data.address,
         phone=hospital_data.phone,
-        email=hospital_data.email
+        email=hospital_data.email,
+        avg_completion_days=hospital_data.avg_completion_days
     )
     return hospital
 

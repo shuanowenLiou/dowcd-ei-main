@@ -21,6 +21,7 @@ class HospitalCreateRequest(BaseModel):
     address: str | None = Field(None, max_length=255)
     phone: str | None = Field(None, max_length=255)
     email: str | None = Field(None, max_length=255)
+    avg_completion_days: int | None = Field(None, ge=0)
 
 
 # Update Hospital
@@ -29,6 +30,7 @@ class HospitalUpdateRequest(BaseModel):
     address: str | None = Field(None, max_length=255)
     phone: str | None = Field(None, max_length=255)
     email: str | None = Field(None, max_length=255)
+    avg_completion_days: int | None = Field(None, ge=0)
 
 
 # Hospital Response
@@ -38,6 +40,8 @@ class HospitalResponse(BaseModel):
     address: str | None
     phone: str | None
     email: str | None
+    avg_completion_days: int | None
+    reservation_url: str | None
     created_at: datetime
     updated_at: datetime
 

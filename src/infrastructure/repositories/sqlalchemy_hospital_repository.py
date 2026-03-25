@@ -46,7 +46,8 @@ class SQLAlchemyHospitalRepository:
         name: str,
         address: Optional[str] = None,
         phone: Optional[str] = None,
-        email: Optional[str] = None
+        email: Optional[str] = None,
+        avg_completion_days: Optional[int] = None
     ) -> Hospital:
         """
         Create a new hospital.
@@ -56,6 +57,7 @@ class SQLAlchemyHospitalRepository:
             address: Hospital address (optional)
             phone: Hospital phone number (optional)
             email: Hospital email (optional)
+            avg_completion_days: Average completion days (optional)
 
         Returns:
             Created Hospital object with generated ID
@@ -68,7 +70,8 @@ class SQLAlchemyHospitalRepository:
             name=name,
             address=address,
             phone=phone,
-            email=email
+            email=email,
+            avg_completion_days=avg_completion_days
         )
         self.db.add(hospital)
         self.db.flush()  # Get hospital.id without committing
@@ -80,7 +83,8 @@ class SQLAlchemyHospitalRepository:
         name: str,
         address: Optional[str] = None,
         phone: Optional[str] = None,
-        email: Optional[str] = None
+        email: Optional[str] = None,
+        avg_completion_days: Optional[int] = None
     ) -> Hospital:
         """
         Update an existing hospital.
@@ -91,6 +95,7 @@ class SQLAlchemyHospitalRepository:
             address: Hospital address (optional)
             phone: Hospital phone number (optional)
             email: Hospital email (optional)
+            avg_completion_days: Average completion days (optional)
 
         Returns:
             Updated Hospital object
@@ -109,6 +114,7 @@ class SQLAlchemyHospitalRepository:
         hospital.address = address
         hospital.phone = phone
         hospital.email = email
+        hospital.avg_completion_days = avg_completion_days
 
         self.db.flush()
         return hospital

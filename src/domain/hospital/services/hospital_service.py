@@ -60,7 +60,8 @@ class HospitalService:
         name: str,
         address: Optional[str] = None,
         phone: Optional[str] = None,
-        email: Optional[str] = None
+        email: Optional[str] = None,
+        avg_completion_days: Optional[int] = None
     ) -> Hospital:
         """
         Create a new hospital.
@@ -70,6 +71,7 @@ class HospitalService:
             address: Hospital address (optional)
             phone: Hospital phone number (optional)
             email: Hospital email (optional)
+            avg_completion_days: Average completion days (optional)
 
         Returns:
             Created Hospital object
@@ -78,7 +80,8 @@ class HospitalService:
             name=name,
             address=address,
             phone=phone,
-            email=email
+            email=email,
+            avg_completion_days=avg_completion_days
         )
 
     def update_hospital(
@@ -87,7 +90,8 @@ class HospitalService:
         name: str,
         address: Optional[str] = None,
         phone: Optional[str] = None,
-        email: Optional[str] = None
+        email: Optional[str] = None,
+        avg_completion_days: Optional[int] = None
     ) -> Hospital:
         """
         Update an existing hospital.
@@ -98,6 +102,7 @@ class HospitalService:
             address: Hospital address (optional)
             phone: Hospital phone number (optional)
             email: Hospital email (optional)
+            avg_completion_days: Average completion days (optional)
 
         Returns:
             Updated Hospital object
@@ -111,7 +116,8 @@ class HospitalService:
                 name=name,
                 address=address,
                 phone=phone,
-                email=email
+                email=email,
+                avg_completion_days=avg_completion_days
             )
         except ValueError as e:
             # Convert repository ValueError to domain exception

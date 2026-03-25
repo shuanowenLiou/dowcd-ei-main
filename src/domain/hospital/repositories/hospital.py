@@ -36,7 +36,8 @@ class IHospitalRepository(Protocol):
         name: str,
         address: Optional[str] = None,
         phone: Optional[str] = None,
-        email: Optional[str] = None
+        email: Optional[str] = None,
+        avg_completion_days: Optional[int] = None
     ) -> Hospital:
         """
         Create a new hospital.
@@ -46,6 +47,7 @@ class IHospitalRepository(Protocol):
             address: Hospital address (optional)
             phone: Hospital phone number (optional)
             email: Hospital email (optional)
+            avg_completion_days: Average completion days (optional)
 
         Returns:
             Created Hospital object with generated ID
@@ -62,7 +64,8 @@ class IHospitalRepository(Protocol):
         name: str,
         address: Optional[str] = None,
         phone: Optional[str] = None,
-        email: Optional[str] = None
+        email: Optional[str] = None,
+        avg_completion_days: Optional[int] = None
     ) -> Hospital:
         """
         Update an existing hospital.
@@ -73,6 +76,7 @@ class IHospitalRepository(Protocol):
             address: Hospital address (optional)
             phone: Hospital phone number (optional)
             email: Hospital email (optional)
+            avg_completion_days: Average completion days (optional)
 
         Returns:
             Updated Hospital object
